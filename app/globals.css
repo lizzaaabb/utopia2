@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/* =========================
+        Nav Section
+========================= */
+
+.navbar-container{
+    height: 11vh;
+    transition: all 0.3s ease-in-out;
+    color: white;
+    display: flex;
+    justify-content: center; /* centers children horizontally */
+    align-items: center;
+}
+
+.navbar-container.scrolled {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.nav-items{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;      /*  */
+}
+
+/*   background-color: #fff;
+  width: 80px;        
+  height: 80px;         
+  border-radius: 50%;  
+  padding: 3px;  */
+
+
+.logo-image{
+    height: 40px;
+width: auto;
+}
+
+.link {
+    position: relative; /* Needed for ::after positioning */
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 400;
+    transition: color 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.link::after {
+    content: ''; /* Essential for the pseudo-element to be rendered */
+    position: absolute;
+    left: 0;
+    bottom: -2px; /* Adjust this value to control the line's position relative to the text */
+    width: 0; /* Start with no width */
+    height: 2px; /* Height of the line */
+    background: linear-gradient(90deg, #86d7f7, #0000); /* Your gradient */
+    transition: width 0.3s ease-in-out; /* Transition for the width */
+}
+
+.link:hover {
+    color: white; /* Keep the text color the same or change it if you like */
+}
+
+.link:hover::after {
+    width: 100%; /* Expand the line to the full width on hover */
+}
+.btn {
+  background: linear-gradient(45deg, #86d7f7, #91dbf8);
+  border: none;
+  border-radius: 0.75rem;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  min-width: 140px; /* makes it longer */
+  text-align: center; /* keeps text centered */
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(134, 215, 247, 0.3);
+}
+
+/* =========================
+    MobileNav Section
+========================= */
+
+.overlay{
+    background-color: #201f1f;
+    opacity: 70%;
+}
+
+.mobile-nav-link {
+  position: relative;
+  color: white;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.mobile-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px; 
+  background: linear-gradient(to right, #86d7f7, transparent);
+}
+
+
+/* =========================
+        Hero Section
+========================= */
+
+.hero-header{
+    font-weight: 700;
+    font-size: 3.5rem;
+    color: #fff;    
+}
+.hero-subheader{
+    font-weight: 400;
+    font-size: 1.8rem;
+}
+
+@media (max-width: 640px) {
+    .hero-header {
+        font-size: 2rem;
+    }
+    .hero-subheader {
+        font-size: 1.2rem;
+    }
+    .text-content{
+        margin-top: -100px;
+    }
+}
